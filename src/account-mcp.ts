@@ -67,7 +67,7 @@ export async function callAccountTool<T>(
         const names = new Set(tools.map((t) => t.name));
         if (!tool && names.has('capsule_door_list') && !names.has('capsule_door_open'))
           throw new CliError('world_lapsed',
-            'your Living Memory World subscription has lapsed: you can still list and revoke doors (lm doors list, lm doors revoke), but not open new ones');
+            'Your legacy Living Memory subscription has lapsed. You can still list and close connection links with lm doors list and lm doors revoke.');
         throw new CliError('server_unsupported', 'this Living Memory server does not support that command yet');
       }
       const result = await client.callTool({ name, arguments: args });

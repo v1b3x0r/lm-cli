@@ -12,7 +12,7 @@ import { CliError, emit, type Result } from './output.js';
 const USAGE = `usage: lm <command> [--json]
 
   lm login | lm logout            Sign in to Living Memory, or forget this computer's sign-in
-  lm whoami                       Show your default World
+  lm whoami                       Show your account’s primary memory
   lm capsules list                List your Capsules
   lm capsules create <name> <note>  Create a Capsule with a first note
   lm doors list <capsule-id>      List the doors into a Capsule (find the ID: lm capsules list)
@@ -37,7 +37,7 @@ async function run(args: string[], ctx: Context): Promise<Result> {
     case 'login':
       if (sub) throw usage();
       await login({ home: ctx.home, endpoints: ctx.endpoints });
-      return { ok: true, data: { signedIn: true }, human: 'Signed in. Next: lm whoami' };
+      return { ok: true, data: { signedIn: true }, human: 'Signed in. Next: lm capsules list' };
     case 'logout':
       if (sub) throw usage();
       logout(ctx.home);
