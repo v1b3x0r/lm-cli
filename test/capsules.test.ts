@@ -56,8 +56,9 @@ describe('lm capsules list', () => {
     const r = await lm('capsules', 'list');
     expect(r.code).toBe(0);
     const lines = r.out.trimEnd().split('\n');
-    expect(lines[0]!.split(/\s+/)).toEqual(['ID', 'NAME', 'ROLE', 'CONNECTION', 'PAID', 'UNTIL', 'EXPIRES', 'IF', 'UNUSED']);
+    expect(lines[0]!.split(/\s+/)).toEqual(['ID', 'NAME', 'ROLE', 'CONNECTION', 'PAID-THROUGH', 'DATE', 'EXPIRES', 'IF', 'UNUSED']);
     expect(lines[1]).toMatch(new RegExp(`^${ID_A}\\s+Trip\\s+owner\\s+yes\\s+2026-12-05\\s+2026-12-10$`));
+    expect(lines[4]).toContain('Viewing the list or details');
     expect(lines[2]).toMatch(new RegExp(`^${ID_B}\\s+Shared\\s+reader\\s+no\\s+Unknown\\s+2026-12-11$`));
   });
 
