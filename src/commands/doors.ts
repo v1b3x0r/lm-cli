@@ -38,7 +38,7 @@ function columns(rows: string[][]): string {
 export async function whoami(ctx: Context): Promise<Result> {
   const { worlds } = await callAccountTool<{ worlds: World[] }>(ctx.home, 'world_list', {}, ctx);
   const w = worlds.find((x) => x.isDefault) ?? worlds[0];
-  if (!w) throw new CliError('no_world', 'this account has no World yet');
+  if (!w) throw new CliError('no_world', 'This account has no primary memory yet. To see your Capsules, run lm capsules list.');
   return { ok: true, data: { world: { id: w.id, title: w.title } }, human: `${w.title === null ? '(untitled)' : safeText(w.title)}  ${safeText(w.id)}` };
 }
 
@@ -58,7 +58,7 @@ export async function doorsOpen(ctx: Context, cid: string, label: string): Promi
   if (r.access !== 'read' || typeof r.url !== 'string' || !r.url.startsWith('https://'))
     throw new CliError('server_unsupported', 'Living Memory returned a door this lm does not recognize; nothing was printed. Check with lm doors list <capsule-id>.');
   // The ONE place a door URL is ever printed. Never echo it anywhere else.
-  const human = `${safeText(r.url)}\nThis link is a key: whoever holds it can read this Capsule's memory until it expires or you run "lm doors revoke <capsule-id> <door-id>".`;
+  const human = `${safeText(r.url)}\nAnyone with this connection link can read this Capsule until the link expires or you run "lm doors revoke <capsule-id> <door-id>".`;
   return { ok: true, data: r, human };
 }
 

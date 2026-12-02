@@ -10,6 +10,7 @@ interface CapsuleRow {
   role: 'owner' | 'controller' | 'contributor' | 'reader' | 'member';
   can_open_door: boolean;
   expires_at: string | null;
+  paid_until?: string | null;
 }
 
 // LME's capsule tools wrap their payload as structuredContent: { result }.
@@ -24,9 +25,10 @@ function columns(rows: string[][]): string {
 export async function capsulesList(ctx: Context): Promise<Result> {
   const { capsules } = await call<{ capsules: CapsuleRow[] }>(ctx, 'capsule_list', {});
   const human = capsules.length
-    ? columns([['ID', 'NAME', 'ROLE', 'DOOR', 'EXPIRES'], ...capsules.map((c) => [
+    ? columns([['ID', 'NAME', 'ROLE', 'CONNECTION', 'PAID UNTIL', 'EXPIRES IF UNUSED'], ...capsules.map((c) => [
       safeText(c.capsule_id), safeText(c.name), safeText(c.role), c.can_open_door ? 'yes' : 'no',
-      safeText(c.expires_at ? c.expires_at.slice(0, 10) : '-')])])
+      safeText(c.paid_until?.slice(0, 10) ?? (c.paid_until === null ? 'Free' : 'Unknown')),
+      safeText(c.expires_at ? c.expires_at.slice(0, 10) : 'Unknown')])])
     : 'No Capsules yet. Create one: lm capsules create <name> <note>';
   return { ok: true, data: { capsules }, human };
 }

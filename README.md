@@ -70,7 +70,7 @@ npx @nature-labs/lm@alpha whoami
 | --- | --- |
 | `lm login` | Sign in with your browser. On Windows the link is printed for you to open. |
 | `lm logout` | Forget this computer's sign-in. |
-| `lm whoami` | Show your default World. |
+| `lm whoami` | Show your account’s primary memory. Use `lm capsules list` to see Capsules. |
 | `lm capsules list` | List your Capsules (find a Capsule ID here). |
 | `lm capsules create <name> <note>` | Create a Capsule with a first note. |
 | `lm doors list <capsule-id>` | List the doors into a Capsule: door, holder, label, access, status, last used, expires. |

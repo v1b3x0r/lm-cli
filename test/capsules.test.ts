@@ -10,7 +10,7 @@ import { FakeLme, ok } from './fake-lme.js';
 const ID_A = 'w_' + 'a'.repeat(32);
 const ID_B = 'w_' + 'b'.repeat(32);
 const ROWS = [
-  { capsule_id: ID_A, name: 'Trip', role: 'owner', can_open_door: true, expires_at: '2026-12-10T00:00:00.000Z' },
+  { capsule_id: ID_A, name: 'Trip', role: 'owner', can_open_door: true, expires_at: '2026-12-10T00:00:00.000Z', paid_until: '2026-12-05T00:00:00.000Z' },
   { capsule_id: ID_B, name: 'Shared', role: 'reader', can_open_door: false, expires_at: '2026-12-11T00:00:00.000Z' },
 ];
 let lme: FakeLme;
@@ -56,9 +56,9 @@ describe('lm capsules list', () => {
     const r = await lm('capsules', 'list');
     expect(r.code).toBe(0);
     const lines = r.out.trimEnd().split('\n');
-    expect(lines[0]!.split(/\s+/)).toEqual(['ID', 'NAME', 'ROLE', 'DOOR', 'EXPIRES']);
-    expect(lines[1]).toMatch(new RegExp(`^${ID_A}\\s+Trip\\s+owner\\s+yes\\s+2026-12-10$`));
-    expect(lines[2]).toMatch(new RegExp(`^${ID_B}\\s+Shared\\s+reader\\s+no\\s+2026-12-11$`));
+    expect(lines[0]!.split(/\s+/)).toEqual(['ID', 'NAME', 'ROLE', 'CONNECTION', 'PAID', 'UNTIL', 'EXPIRES', 'IF', 'UNUSED']);
+    expect(lines[1]).toMatch(new RegExp(`^${ID_A}\\s+Trip\\s+owner\\s+yes\\s+2026-12-05\\s+2026-12-10$`));
+    expect(lines[2]).toMatch(new RegExp(`^${ID_B}\\s+Shared\\s+reader\\s+no\\s+Unknown\\s+2026-12-11$`));
   });
 
   it('--json returns the capsules unchanged', async () => {

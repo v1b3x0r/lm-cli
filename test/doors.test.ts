@@ -111,12 +111,12 @@ describe('lm doors', () => {
     expect(lme.calls).toContainEqual({ name: 'capsule_door_open', args: { capsule_id: CAP, label: 'lmstudio' } });
   });
 
-  it('open prints the url exactly once, then the key copy', async () => {
+  it('open prints the url exactly once, then explains access', async () => {
     const r = await lm('doors', 'open', CAP, 'lmstudio');
     expect(r.code).toBe(0);
     expect(r.out.split(DOOR_URL).length - 1).toBe(1);
     expect(r.err).not.toContain(DOOR_URL);
-    expect(r.out).toContain('This link is a key: whoever holds it can read this Capsule\'s memory until it expires or you run "lm doors revoke <capsule-id> <door-id>".');
+    expect(r.out).toContain('Anyone with this connection link can read this Capsule until the link expires or you run "lm doors revoke <capsule-id> <door-id>".');
     const j = await lm('doors', 'open', CAP, 'lmstudio', '--json');
     expect(j.out.split(DOOR_URL).length - 1).toBe(1);
     expect(JSON.parse(j.out).data).toEqual({ door_id: DID, label: 'lmstudio', access: 'read', url: DOOR_URL, expires_at: '2027-02-16T00:00:00.000Z', capsule_id: CAP });
@@ -222,7 +222,7 @@ describe('lm doors', () => {
     const err = JSON.parse(r.out).error;
     expect(err.code).toBe('world_lapsed');
     expect(err.message).toMatch(/lapsed/);
-    expect(err.message).toMatch(/list and revoke/);
+    expect(err.message).toMatch(/list and close connection links/);
     expect(err.message).not.toMatch(/does not support/);
   });
 });
